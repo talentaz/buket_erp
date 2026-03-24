@@ -1,0 +1,9 @@
+.idea
+.assets
+.web/content/*
+configs/server.toml
+docker-compose.yml
+logs/*
+bin/*
+.vscode
+dbconfig.yml

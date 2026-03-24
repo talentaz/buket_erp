@@ -1,0 +1,2550 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "contact": {}
+    },
+    "paths": {
+        "/auth": {
+            "post": {
+                "description": "get token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "parameters": [
+                    {
+                        "description": "get token",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.TokenRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.TokenResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/bouquet-payment": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "bouquet_payment create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bouquets"
+                ],
+                "parameters": [
+                    {
+                        "description": "Bouquet payment create req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.BouquetPaymentCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.BouquetPaymentResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/bouquets": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "bouquets list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bouquets"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "start date format: 2006-01-02",
+                        "name": "start_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "end date format: 2006-01-02",
+                        "name": "end_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "manger id ",
+                        "name": "manager_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "client id ",
+                        "name": "client_id",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/app.Payment"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/bouquets/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "bouquets by id",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bouquets"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "bouquet id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.Bouquet"
+                        }
+                    }
+                }
+            }
+        },
+        "/bouquets/{id}/move": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "move bouquet to another client",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bouquets"
+                ],
+                "parameters": [
+                    {
+                        "description": "bouquet move to another client",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.BouquetMoveRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "bouquet id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.Bouquet"
+                        }
+                    }
+                }
+            }
+        },
+        "/bouquets/{id}/revert": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "revert bouquet",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bouquets"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "bouquet id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.BouquetRevertResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/clients": {
+            "get": {
+                "description": "client list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "clients"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "filter by client type: individual,legal,counter_party,our",
+                        "name": "client_type",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "filter by client phone or name",
+                        "name": "name_or_phone",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Client"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "client create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "clients"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create client req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.ClientCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Client"
+                        }
+                    }
+                }
+            }
+        },
+        "/clients/{id}": {
+            "get": {
+                "description": "client get",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "clients"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "client id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Client"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "client update",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "clients"
+                ],
+                "parameters": [
+                    {
+                        "description": "update client req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.ClientUpdateRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "client id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Client"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "client delete",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "clients"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "client id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/goods": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "goods list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "goods"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Good"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "good create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "goods"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create good req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.GoodCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Good"
+                        }
+                    }
+                }
+            }
+        },
+        "/goods/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "goods get",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "goods"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Good"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "good update",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "goods"
+                ],
+                "parameters": [
+                    {
+                        "description": "Update good req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.GoodUpdateReq"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Good"
+                        }
+                    }
+                }
+            }
+        },
+        "/groups": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "group list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "groups"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Group"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "group create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "groups"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create group req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.GroupCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Group"
+                        }
+                    }
+                }
+            }
+        },
+        "/orders": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "order list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "filter by order status: completed,additionalOrder,delivered,deliveredForDelivery,canceled,ended",
+                        "name": "order_status",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "client id",
+                        "name": "client_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "user_id",
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "user id who create order",
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "morning,noon,evening",
+                        "name": "times_of_day",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "start date format: 2006-01-02",
+                        "name": "start_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "end date format: 2006-01-02",
+                        "name": "end_date",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/adapter.Order"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "order create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create order req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.OrderCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adapter.Order"
+                        }
+                    }
+                }
+            }
+        },
+        "/orders-print": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "order is print",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "description": "print orders",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.OrderIsPrintedReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/adapter.Order"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "order get",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adapter.Order"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "order create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "parameters": [
+                    {
+                        "description": "Update order req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.OrderUpdateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adapter.Order"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment-types": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "payment-types list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payment-types"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.PaymentType"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "payment-types create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payment-types"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create payment-type req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.PaymentTypeCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.PaymentType"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment-types/{id}": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "payment-type update",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payment-types"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update payment-type req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.PaymentTypeUpdateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.PaymentType"
+                        }
+                    }
+                }
+            }
+        },
+        "/payments": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "payments list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payments"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "payment type_id",
+                        "name": "payment_type_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "start date format: 2006-01-02",
+                        "name": "start_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "end date format: 2006-01-02",
+                        "name": "end_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "manger id ",
+                        "name": "manager_id",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "client id ",
+                        "name": "client_id",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/app.Payment"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "purchase list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "purchases"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "operation type allows: coming,revaluation,inventory,defect",
+                        "name": "operation_type",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "date format: 2006-01-02",
+                        "name": "start_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "date format: 2006-01-02",
+                        "name": "end_date",
+                        "in": "path"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.PurchaseListResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "purchase create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "purchases"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create purchase",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.PurchaseCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Purchase"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "purchase get",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "purchases"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "id for purchase",
+                        "name": "id",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.PurchaseGetResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "user list",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "page number",
+                        "name": "page",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page items limit",
+                        "name": "page_limit",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "user group_id",
+                        "name": "group_id",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.User"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "user create",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create user req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.UserCreateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.User"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/{id}": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "user update",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update user req",
+                        "name": "message",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.UserUpdateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.User"
+                        }
+                    }
+                }
+            }
+        },
+        "/zones": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "zones get",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "zones"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.ZonesGetResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "adapter.Order": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "addressee_name": {
+                    "type": "string"
+                },
+                "addressee_phone": {
+                    "type": "string"
+                },
+                "already_paid": {
+                    "type": "boolean"
+                },
+                "bouquets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.OrderBouquet"
+                    }
+                },
+                "client": {
+                    "$ref": "#/definitions/model.Client"
+                },
+                "client_id": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "string"
+                },
+                "cost": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "delivery_cost": {
+                    "type": "integer"
+                },
+                "delivery_time": {
+                    "type": "string"
+                },
+                "delivery_type": {
+                    "type": "string"
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "incognito": {
+                    "type": "boolean"
+                },
+                "is_printed": {
+                    "type": "boolean"
+                },
+                "is_recipient_client": {
+                    "type": "boolean"
+                },
+                "order_source": {
+                    "type": "string"
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                },
+                "pre_payment": {
+                    "type": "integer"
+                },
+                "recipient": {
+                    "$ref": "#/definitions/model.Client"
+                },
+                "recipient_id": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "times_of_day": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/model.User"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.Bouquet": {
+            "type": "object",
+            "properties": {
+                "client": {
+                    "$ref": "#/definitions/model.Client"
+                },
+                "client_id": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "$ref": "#/definitions/model.User"
+                },
+                "created_by_id": {
+                    "type": "integer"
+                },
+                "decor_cost": {
+                    "type": "integer"
+                },
+                "decor_percent": {
+                    "type": "integer"
+                },
+                "delivery_comment": {
+                    "type": "string"
+                },
+                "delivery_cost": {
+                    "type": "integer"
+                },
+                "florist": {
+                    "$ref": "#/definitions/model.User"
+                },
+                "florist_id": {
+                    "type": "integer"
+                },
+                "goods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.BouquetGood"
+                    }
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "order_id": {
+                    "type": "integer"
+                },
+                "payments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.Payment"
+                    }
+                },
+                "sale_percent": {
+                    "type": "integer"
+                },
+                "sum_decor_additional": {
+                    "type": "integer"
+                },
+                "sum_sale": {
+                    "type": "integer"
+                },
+                "total_cost": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.BouquetGoodCreate": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "good_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.BouquetMoveRequest": {
+            "type": "object",
+            "properties": {
+                "client_id": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.BouquetPaymentCreateReq": {
+            "type": "object",
+            "properties": {
+                "client_id": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "decor_cost": {
+                    "type": "integer"
+                },
+                "decor_percent": {
+                    "type": "integer"
+                },
+                "delivery_comment": {
+                    "type": "string"
+                },
+                "delivery_cost": {
+                    "type": "integer"
+                },
+                "florist_id": {
+                    "type": "integer"
+                },
+                "goods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.BouquetGoodCreate"
+                    }
+                },
+                "order_id": {
+                    "type": "integer"
+                },
+                "payment": {
+                    "$ref": "#/definitions/app.PaymentCreate"
+                },
+                "sale_percent": {
+                    "type": "integer"
+                },
+                "sale_sum": {
+                    "type": "integer"
+                },
+                "second_payment": {
+                    "$ref": "#/definitions/app.PaymentCreate"
+                },
+                "sum_decor_additional": {
+                    "type": "integer"
+                },
+                "total_cost": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.BouquetPaymentResponse": {
+            "type": "object",
+            "properties": {
+                "bouquet": {
+                    "$ref": "#/definitions/app.Bouquet"
+                }
+            }
+        },
+        "app.BouquetRevertResponse": {
+            "type": "object"
+        },
+        "app.ClientCreateReq": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "address": {
+                    "type": "string"
+                },
+                "bill": {
+                    "type": "integer"
+                },
+                "birth_day": {
+                    "type": "string",
+                    "example": "2006-01-02"
+                },
+                "client_type": {
+                    "type": "string",
+                    "enum": [
+                        "individual",
+                        "legal",
+                        "counter_party",
+                        "our"
+                    ]
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat_number": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "sale": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.ClientUpdateRequest": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "address": {
+                    "type": "string"
+                },
+                "bill": {
+                    "type": "integer"
+                },
+                "birth_day": {
+                    "type": "string",
+                    "example": "2006-01-02"
+                },
+                "client_type": {
+                    "type": "string",
+                    "enum": [
+                        "individual",
+                        "legal",
+                        "counter_party",
+                        "our"
+                    ]
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat_number": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "sale": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.GoodCreateReq": {
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "integer"
+                },
+                "sort_index": {
+                    "type": "integer"
+                },
+                "stock": {
+                    "type": "number"
+                }
+            }
+        },
+        "app.GoodUpdateReq": {
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "integer"
+                },
+                "sort_index": {
+                    "type": "integer"
+                },
+                "stock": {
+                    "type": "number"
+                }
+            }
+        },
+        "app.GroupCreateReq": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.OrderBouquet": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "place": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.OrderCreateReq": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "addressee_name": {
+                    "type": "string"
+                },
+                "addressee_phone": {
+                    "type": "string"
+                },
+                "already_paid": {
+                    "type": "boolean"
+                },
+                "bouquets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.OrderBouquet"
+                    }
+                },
+                "client_id": {
+                    "description": "client",
+                    "type": "integer"
+                },
+                "client_name": {
+                    "type": "string"
+                },
+                "client_phone": {
+                    "type": "string"
+                },
+                "client_type": {
+                    "type": "string",
+                    "enum": [
+                        "individual",
+                        "legal",
+                        "counter_party",
+                        "our"
+                    ]
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "string"
+                },
+                "cost": {
+                    "type": "integer"
+                },
+                "date": {
+                    "description": "Delivery",
+                    "type": "string",
+                    "example": "2006-01-02"
+                },
+                "delivery_cost": {
+                    "type": "integer"
+                },
+                "delivery_time": {
+                    "type": "string"
+                },
+                "delivery_type": {
+                    "type": "string",
+                    "enum": [
+                        "delivery",
+                        "pickup"
+                    ]
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "incognito": {
+                    "type": "boolean"
+                },
+                "is_recipient_client": {
+                    "type": "boolean"
+                },
+                "order_source_type": {
+                    "type": "string",
+                    "enum": [
+                        "phone",
+                        "site",
+                        "chat",
+                        "myself",
+                        "viber",
+                        "whatsApp"
+                    ]
+                },
+                "order_status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "accepted",
+                        "additionalOrder",
+                        "delivered",
+                        "deliveredForDelivery",
+                        "canceled",
+                        "ended"
+                    ]
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                },
+                "pre_payment": {
+                    "type": "integer"
+                },
+                "recipient_id": {
+                    "type": "integer"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "times_of_day": {
+                    "type": "string",
+                    "enum": [
+                        "morning",
+                        "noon",
+                        "evening"
+                    ]
+                }
+            }
+        },
+        "app.OrderIsPrintedReq": {
+            "type": "object",
+            "properties": {
+                "order_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "app.OrderUpdateReq": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "addressee_name": {
+                    "type": "string"
+                },
+                "addressee_phone": {
+                    "type": "string"
+                },
+                "already_paid": {
+                    "type": "boolean"
+                },
+                "bouquets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.OrderBouquet"
+                    }
+                },
+                "client_id": {
+                    "description": "client",
+                    "type": "integer"
+                },
+                "client_name": {
+                    "type": "string"
+                },
+                "client_phone": {
+                    "type": "string"
+                },
+                "client_type": {
+                    "type": "string",
+                    "enum": [
+                        "individual",
+                        "legal",
+                        "counter_party",
+                        "our"
+                    ]
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "string"
+                },
+                "cost": {
+                    "type": "integer"
+                },
+                "date": {
+                    "description": "Delivery",
+                    "type": "string",
+                    "example": "2006-01-02"
+                },
+                "delivery_cost": {
+                    "type": "integer"
+                },
+                "delivery_time": {
+                    "type": "string"
+                },
+                "delivery_type": {
+                    "type": "string",
+                    "enum": [
+                        "delivery",
+                        "pickup"
+                    ]
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "incognito": {
+                    "type": "boolean"
+                },
+                "is_recipient_client": {
+                    "type": "boolean"
+                },
+                "order_source_type": {
+                    "type": "string",
+                    "enum": [
+                        "phone",
+                        "site",
+                        "chat",
+                        "myself",
+                        "viber",
+                        "whatsApp"
+                    ]
+                },
+                "order_status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "accepted",
+                        "additionalOrder",
+                        "delivered",
+                        "deliveredForDelivery",
+                        "canceled",
+                        "ended"
+                    ]
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                },
+                "pre_payment": {
+                    "type": "integer"
+                },
+                "recipient_id": {
+                    "type": "integer"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "times_of_day": {
+                    "type": "string",
+                    "enum": [
+                        "morning",
+                        "noon",
+                        "evening"
+                    ]
+                }
+            }
+        },
+        "app.Payment": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "integer"
+                },
+                "bouquet_id": {
+                    "type": "integer"
+                },
+                "client": {
+                    "$ref": "#/definitions/model.Client"
+                },
+                "client_id": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "$ref": "#/definitions/model.User"
+                },
+                "created_by_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.PaymentCreate": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.PaymentTypeCreateReq": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "system": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "app.PaymentTypeUpdateReq": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "system": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "app.PurchaseCreateReq": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "приход",
+                    "type": "integer"
+                },
+                "arrival": {
+                    "description": "закупка",
+                    "type": "integer"
+                },
+                "client_id": {
+                    "type": "integer"
+                },
+                "goods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.purchaseGood"
+                    }
+                },
+                "operation_type": {
+                    "type": "string",
+                    "enum": [
+                        "coming",
+                        "revaluation",
+                        "inventory",
+                        "defect"
+                    ]
+                },
+                "revaluation": {
+                    "description": "переоценка",
+                    "type": "integer"
+                }
+            }
+        },
+        "app.PurchaseGetResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "приход",
+                    "type": "integer"
+                },
+                "arrival": {
+                    "description": "закупка",
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "operation_type": {
+                    "type": "string",
+                    "enum": [
+                        "coming",
+                        "revaluation",
+                        "inventory",
+                        "defect"
+                    ]
+                },
+                "purchase_goods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.purchaseGoodSimple"
+                    }
+                },
+                "revaluation": {
+                    "description": "переоценка",
+                    "type": "integer"
+                }
+            }
+        },
+        "app.PurchaseListResponse": {
+            "type": "object",
+            "properties": {
+                "purchases": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.purchaseSimple"
+                    }
+                }
+            }
+        },
+        "app.TokenRequest": {
+            "type": "object",
+            "properties": {
+                "login": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.TokenResponse": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/model.User"
+                }
+            }
+        },
+        "app.UserCreateReq": {
+            "type": "object",
+            "properties": {
+                "group_id": {
+                    "type": "integer"
+                },
+                "login": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.UserUpdateReq": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "group_id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "user_setting": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.ZonesGetResponse": {
+            "type": "object"
+        },
+        "app.purchaseGood": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "new_price": {
+                    "type": "integer"
+                },
+                "new_stock": {
+                    "type": "number"
+                }
+            }
+        },
+        "app.purchaseGoodSimple": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "new_price": {
+                    "type": "integer"
+                },
+                "new_stock": {
+                    "type": "number"
+                },
+                "old_price": {
+                    "type": "integer"
+                },
+                "old_stock": {
+                    "type": "number"
+                }
+            }
+        },
+        "app.purchaseSimple": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "приход",
+                    "type": "integer"
+                },
+                "arrival": {
+                    "description": "закупка",
+                    "type": "integer"
+                },
+                "company_name": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "operation_type": {
+                    "type": "string",
+                    "enum": [
+                        "coming",
+                        "revaluation",
+                        "inventory",
+                        "defect"
+                    ]
+                },
+                "revaluation": {
+                    "description": "переоценка",
+                    "type": "integer"
+                },
+                "user_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.BouquetGood": {
+            "type": "object",
+            "properties": {
+                "bouquet_id": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "good": {
+                    "$ref": "#/definitions/model.Good"
+                },
+                "good_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "original_price": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.Client": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "address": {
+                    "type": "string"
+                },
+                "bill": {
+                    "type": "integer"
+                },
+                "birth_day": {
+                    "type": "string"
+                },
+                "client_type": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "entrance": {
+                    "type": "string"
+                },
+                "flat_number": {
+                    "type": "string"
+                },
+                "floor": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "sale": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.Good": {
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "integer"
+                },
+                "sort_index": {
+                    "type": "integer"
+                },
+                "stock": {
+                    "type": "number"
+                }
+            }
+        },
+        "model.Group": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "system": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.OrderBouquet": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "order_id": {
+                    "type": "integer"
+                },
+                "place": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PaymentType": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "system": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.Purchase": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "integer"
+                },
+                "arrival": {
+                    "type": "integer"
+                },
+                "client_id": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "operation_type": {
+                    "type": "string"
+                },
+                "purchase_goods": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.PurchaseGood"
+                    }
+                },
+                "revaluation": {
+                    "type": "integer"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PurchaseGood": {
+            "type": "object",
+            "properties": {
+                "good_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "new_price": {
+                    "type": "integer"
+                },
+                "new_stock": {
+                    "type": "number"
+                },
+                "old_price": {
+                    "type": "integer"
+                },
+                "old_stock": {
+                    "type": "number"
+                },
+                "purchase_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.User": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "group": {
+                    "$ref": "#/definitions/model.Group"
+                },
+                "group_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "login": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "userSettings": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "x-token",
+            "in": "header"
+        }
+    }
+}

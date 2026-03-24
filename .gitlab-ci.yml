@@ -1,0 +1,15 @@
+stages:
+  - deploy
+
+variables:
+  DEPLOY_USER: "your_username"  # Replace with your server username
+  DEPLOY_HOST: "your_server_ip"   # Replace with your server IP or hostname
+  DEPLOY_PATH: "/path/to/deploy"   # Replace with the path on your server where you want to deploy
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploying to server..."
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && git pull"  # Pull the latest code from GitLab
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && docker-compose down"  # Stop the running containers
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && docker-compose up -d --build"  # Build and start the containers

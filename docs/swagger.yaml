@@ -1,0 +1,1649 @@
+definitions:
+  adapter.Order:
+    properties:
+      address:
+        type: string
+      addressee_name:
+        type: string
+      addressee_phone:
+        type: string
+      already_paid:
+        type: boolean
+      bouquets:
+        items:
+          $ref: '#/definitions/model.OrderBouquet'
+        type: array
+      client:
+        $ref: '#/definitions/model.Client'
+      client_id:
+        type: integer
+      comment:
+        type: string
+      coordinates:
+        type: string
+      cost:
+        type: integer
+      created_at:
+        type: string
+      date:
+        type: string
+      delivery_cost:
+        type: integer
+      delivery_time:
+        type: string
+      delivery_type:
+        type: string
+      entrance:
+        type: string
+      flat:
+        type: string
+      floor:
+        type: string
+      id:
+        type: integer
+      incognito:
+        type: boolean
+      is_printed:
+        type: boolean
+      is_recipient_client:
+        type: boolean
+      order_source:
+        type: string
+      payment_type_id:
+        type: integer
+      pre_payment:
+        type: integer
+      recipient:
+        $ref: '#/definitions/model.Client'
+      recipient_id:
+        type: integer
+      status:
+        type: string
+      times_of_day:
+        type: string
+      user:
+        $ref: '#/definitions/model.User'
+      user_id:
+        type: integer
+    type: object
+  app.Bouquet:
+    properties:
+      client:
+        $ref: '#/definitions/model.Client'
+      client_id:
+        type: integer
+      comment:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/model.User'
+      created_by_id:
+        type: integer
+      decor_cost:
+        type: integer
+      decor_percent:
+        type: integer
+      delivery_comment:
+        type: string
+      delivery_cost:
+        type: integer
+      florist:
+        $ref: '#/definitions/model.User'
+      florist_id:
+        type: integer
+      goods:
+        items:
+          $ref: '#/definitions/model.BouquetGood'
+        type: array
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      order_id:
+        type: integer
+      payments:
+        items:
+          $ref: '#/definitions/app.Payment'
+        type: array
+      sale_percent:
+        type: integer
+      sum_decor_additional:
+        type: integer
+      sum_sale:
+        type: integer
+      total_cost:
+        type: integer
+    type: object
+  app.BouquetGoodCreate:
+    properties:
+      count:
+        type: integer
+      good_id:
+        type: integer
+    type: object
+  app.BouquetMoveRequest:
+    properties:
+      client_id:
+        type: integer
+      comment:
+        type: string
+    type: object
+  app.BouquetPaymentCreateReq:
+    properties:
+      client_id:
+        type: integer
+      comment:
+        type: string
+      decor_cost:
+        type: integer
+      decor_percent:
+        type: integer
+      delivery_comment:
+        type: string
+      delivery_cost:
+        type: integer
+      florist_id:
+        type: integer
+      goods:
+        items:
+          $ref: '#/definitions/app.BouquetGoodCreate'
+        type: array
+      order_id:
+        type: integer
+      payment:
+        $ref: '#/definitions/app.PaymentCreate'
+      sale_percent:
+        type: integer
+      sale_sum:
+        type: integer
+      second_payment:
+        $ref: '#/definitions/app.PaymentCreate'
+      sum_decor_additional:
+        type: integer
+      total_cost:
+        type: integer
+    type: object
+  app.BouquetPaymentResponse:
+    properties:
+      bouquet:
+        $ref: '#/definitions/app.Bouquet'
+    type: object
+  app.BouquetRevertResponse:
+    type: object
+  app.ClientCreateReq:
+    properties:
+      active:
+        type: boolean
+      address:
+        type: string
+      bill:
+        type: integer
+      birth_day:
+        example: "2006-01-02"
+        type: string
+      client_type:
+        enum:
+        - individual
+        - legal
+        - counter_party
+        - our
+        type: string
+      entrance:
+        type: string
+      flat_number:
+        type: string
+      floor:
+        type: string
+      limit:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      sale:
+        type: integer
+    type: object
+  app.ClientUpdateRequest:
+    properties:
+      active:
+        type: boolean
+      address:
+        type: string
+      bill:
+        type: integer
+      birth_day:
+        example: "2006-01-02"
+        type: string
+      client_type:
+        enum:
+        - individual
+        - legal
+        - counter_party
+        - our
+        type: string
+      entrance:
+        type: string
+      flat_number:
+        type: string
+      floor:
+        type: string
+      limit:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      sale:
+        type: integer
+    type: object
+  app.GoodCreateReq:
+    properties:
+      color:
+        type: string
+      name:
+        type: string
+      price:
+        type: integer
+      sort_index:
+        type: integer
+      stock:
+        type: number
+    type: object
+  app.GoodUpdateReq:
+    properties:
+      color:
+        type: string
+      name:
+        type: string
+      price:
+        type: integer
+      sort_index:
+        type: integer
+      stock:
+        type: number
+    type: object
+  app.GroupCreateReq:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+    type: object
+  app.OrderBouquet:
+    properties:
+      count:
+        type: integer
+      name:
+        type: string
+      place:
+        type: string
+    type: object
+  app.OrderCreateReq:
+    properties:
+      address:
+        type: string
+      addressee_name:
+        type: string
+      addressee_phone:
+        type: string
+      already_paid:
+        type: boolean
+      bouquets:
+        items:
+          $ref: '#/definitions/app.OrderBouquet'
+        type: array
+      client_id:
+        description: client
+        type: integer
+      client_name:
+        type: string
+      client_phone:
+        type: string
+      client_type:
+        enum:
+        - individual
+        - legal
+        - counter_party
+        - our
+        type: string
+      comment:
+        type: string
+      coordinates:
+        type: string
+      cost:
+        type: integer
+      date:
+        description: Delivery
+        example: "2006-01-02"
+        type: string
+      delivery_cost:
+        type: integer
+      delivery_time:
+        type: string
+      delivery_type:
+        enum:
+        - delivery
+        - pickup
+        type: string
+      entrance:
+        type: string
+      flat:
+        type: string
+      floor:
+        type: string
+      incognito:
+        type: boolean
+      is_recipient_client:
+        type: boolean
+      order_source_type:
+        enum:
+        - phone
+        - site
+        - chat
+        - myself
+        - viber
+        - whatsApp
+        type: string
+      order_status:
+        enum:
+        - completed
+        - accepted
+        - additionalOrder
+        - delivered
+        - deliveredForDelivery
+        - canceled
+        - ended
+        type: string
+      payment_type_id:
+        type: integer
+      pre_payment:
+        type: integer
+      recipient_id:
+        type: integer
+      recipient_name:
+        type: string
+      times_of_day:
+        enum:
+        - morning
+        - noon
+        - evening
+        type: string
+    type: object
+  app.OrderIsPrintedReq:
+    properties:
+      order_ids:
+        items:
+          type: integer
+        type: array
+    type: object
+  app.OrderUpdateReq:
+    properties:
+      address:
+        type: string
+      addressee_name:
+        type: string
+      addressee_phone:
+        type: string
+      already_paid:
+        type: boolean
+      bouquets:
+        items:
+          $ref: '#/definitions/app.OrderBouquet'
+        type: array
+      client_id:
+        description: client
+        type: integer
+      client_name:
+        type: string
+      client_phone:
+        type: string
+      client_type:
+        enum:
+        - individual
+        - legal
+        - counter_party
+        - our
+        type: string
+      comment:
+        type: string
+      coordinates:
+        type: string
+      cost:
+        type: integer
+      date:
+        description: Delivery
+        example: "2006-01-02"
+        type: string
+      delivery_cost:
+        type: integer
+      delivery_time:
+        type: string
+      delivery_type:
+        enum:
+        - delivery
+        - pickup
+        type: string
+      entrance:
+        type: string
+      flat:
+        type: string
+      floor:
+        type: string
+      incognito:
+        type: boolean
+      is_recipient_client:
+        type: boolean
+      order_source_type:
+        enum:
+        - phone
+        - site
+        - chat
+        - myself
+        - viber
+        - whatsApp
+        type: string
+      order_status:
+        enum:
+        - completed
+        - accepted
+        - additionalOrder
+        - delivered
+        - deliveredForDelivery
+        - canceled
+        - ended
+        type: string
+      payment_type_id:
+        type: integer
+      pre_payment:
+        type: integer
+      recipient_id:
+        type: integer
+      recipient_name:
+        type: string
+      times_of_day:
+        enum:
+        - morning
+        - noon
+        - evening
+        type: string
+    type: object
+  app.Payment:
+    properties:
+      amount:
+        type: integer
+      bouquet_id:
+        type: integer
+      client:
+        $ref: '#/definitions/model.Client'
+      client_id:
+        type: integer
+      comment:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/model.User'
+      created_by_id:
+        type: integer
+      id:
+        type: integer
+      payment_type_id:
+        type: integer
+    type: object
+  app.PaymentCreate:
+    properties:
+      amount:
+        type: integer
+      comment:
+        type: string
+      payment_type_id:
+        type: integer
+    type: object
+  app.PaymentTypeCreateReq:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+      system:
+        type: boolean
+    type: object
+  app.PaymentTypeUpdateReq:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+      system:
+        type: boolean
+    type: object
+  app.PurchaseCreateReq:
+    properties:
+      amount:
+        description: приход
+        type: integer
+      arrival:
+        description: закупка
+        type: integer
+      client_id:
+        type: integer
+      goods:
+        items:
+          $ref: '#/definitions/app.purchaseGood'
+        type: array
+      operation_type:
+        enum:
+        - coming
+        - revaluation
+        - inventory
+        - defect
+        type: string
+      revaluation:
+        description: переоценка
+        type: integer
+    type: object
+  app.PurchaseGetResponse:
+    properties:
+      amount:
+        description: приход
+        type: integer
+      arrival:
+        description: закупка
+        type: integer
+      id:
+        type: integer
+      operation_type:
+        enum:
+        - coming
+        - revaluation
+        - inventory
+        - defect
+        type: string
+      purchase_goods:
+        items:
+          $ref: '#/definitions/app.purchaseGoodSimple'
+        type: array
+      revaluation:
+        description: переоценка
+        type: integer
+    type: object
+  app.PurchaseListResponse:
+    properties:
+      purchases:
+        items:
+          $ref: '#/definitions/app.purchaseSimple'
+        type: array
+    type: object
+  app.TokenRequest:
+    properties:
+      login:
+        type: string
+      password:
+        type: string
+    type: object
+  app.TokenResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/model.User'
+    type: object
+  app.UserCreateReq:
+    properties:
+      group_id:
+        type: integer
+      login:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
+  app.UserUpdateReq:
+    properties:
+      active:
+        type: boolean
+      group_id:
+        type: integer
+      name:
+        type: string
+      password:
+        type: string
+      user_setting:
+        type: string
+    type: object
+  app.ZonesGetResponse:
+    type: object
+  app.purchaseGood:
+    properties:
+      id:
+        type: integer
+      new_price:
+        type: integer
+      new_stock:
+        type: number
+    type: object
+  app.purchaseGoodSimple:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      new_price:
+        type: integer
+      new_stock:
+        type: number
+      old_price:
+        type: integer
+      old_stock:
+        type: number
+    type: object
+  app.purchaseSimple:
+    properties:
+      amount:
+        description: приход
+        type: integer
+      arrival:
+        description: закупка
+        type: integer
+      company_name:
+        type: string
+      id:
+        type: integer
+      operation_type:
+        enum:
+        - coming
+        - revaluation
+        - inventory
+        - defect
+        type: string
+      revaluation:
+        description: переоценка
+        type: integer
+      user_name:
+        type: string
+    type: object
+  model.BouquetGood:
+    properties:
+      bouquet_id:
+        type: integer
+      count:
+        type: integer
+      created_at:
+        type: string
+      good:
+        $ref: '#/definitions/model.Good'
+      good_id:
+        type: integer
+      id:
+        type: integer
+      original_price:
+        type: integer
+    type: object
+  model.Client:
+    properties:
+      active:
+        type: boolean
+      address:
+        type: string
+      bill:
+        type: integer
+      birth_day:
+        type: string
+      client_type:
+        type: string
+      created_at:
+        type: string
+      entrance:
+        type: string
+      flat_number:
+        type: string
+      floor:
+        type: string
+      id:
+        type: integer
+      limit:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      sale:
+        type: integer
+    type: object
+  model.Good:
+    properties:
+      color:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        type: integer
+      sort_index:
+        type: integer
+      stock:
+        type: number
+    type: object
+  model.Group:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      system:
+        type: boolean
+    type: object
+  model.OrderBouquet:
+    properties:
+      count:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+      order_id:
+        type: integer
+      place:
+        type: string
+    type: object
+  model.PaymentType:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      system:
+        type: boolean
+    type: object
+  model.Purchase:
+    properties:
+      amount:
+        type: integer
+      arrival:
+        type: integer
+      client_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      operation_type:
+        type: string
+      purchase_goods:
+        items:
+          $ref: '#/definitions/model.PurchaseGood'
+        type: array
+      revaluation:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  model.PurchaseGood:
+    properties:
+      good_id:
+        type: integer
+      id:
+        type: integer
+      new_price:
+        type: integer
+      new_stock:
+        type: number
+      old_price:
+        type: integer
+      old_stock:
+        type: number
+      purchase_id:
+        type: integer
+    type: object
+  model.User:
+    properties:
+      active:
+        type: boolean
+      created_at:
+        type: string
+      group:
+        $ref: '#/definitions/model.Group'
+      group_id:
+        type: integer
+      id:
+        type: integer
+      login:
+        type: string
+      name:
+        type: string
+      userSettings:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /auth:
+    post:
+      consumes:
+      - application/json
+      description: get token
+      parameters:
+      - description: get token
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.TokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.TokenResponse'
+      tags:
+      - auth
+  /bouquet-payment:
+    post:
+      consumes:
+      - application/json
+      description: bouquet_payment create
+      parameters:
+      - description: Bouquet payment create req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.BouquetPaymentCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.BouquetPaymentResponse'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - bouquets
+  /bouquets:
+    get:
+      description: bouquets list
+      parameters:
+      - description: page number
+        in: path
+        name: page
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        type: integer
+      - description: 'start date format: 2006-01-02'
+        in: path
+        name: start_date
+        type: integer
+      - description: 'end date format: 2006-01-02'
+        in: path
+        name: end_date
+        type: integer
+      - description: 'manger id '
+        in: path
+        name: manager_id
+        type: integer
+      - description: 'client id '
+        in: path
+        name: client_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/app.Payment'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - bouquets
+  /bouquets/{id}:
+    get:
+      description: bouquets by id
+      parameters:
+      - description: bouquet id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.Bouquet'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - bouquets
+  /bouquets/{id}/move:
+    post:
+      consumes:
+      - application/json
+      description: move bouquet to another client
+      parameters:
+      - description: bouquet move to another client
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.BouquetMoveRequest'
+      - description: bouquet id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.Bouquet'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - bouquets
+  /bouquets/{id}/revert:
+    post:
+      consumes:
+      - application/json
+      description: revert bouquet
+      parameters:
+      - description: bouquet id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.BouquetRevertResponse'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - bouquets
+  /clients:
+    get:
+      description: client list
+      parameters:
+      - description: page number
+        in: path
+        name: page
+        required: true
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        required: true
+        type: integer
+      - description: 'filter by client type: individual,legal,counter_party,our'
+        in: path
+        name: client_type
+        type: integer
+      - description: filter by client phone or name
+        in: path
+        name: name_or_phone
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Client'
+            type: array
+      tags:
+      - clients
+    post:
+      consumes:
+      - application/json
+      description: client create
+      parameters:
+      - description: Create client req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.ClientCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Client'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - clients
+  /clients/{id}:
+    delete:
+      description: client delete
+      parameters:
+      - description: client id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ""
+      tags:
+      - clients
+    get:
+      description: client get
+      parameters:
+      - description: client id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Client'
+      tags:
+      - clients
+    post:
+      description: client update
+      parameters:
+      - description: update client req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.ClientUpdateRequest'
+      - description: client id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Client'
+      tags:
+      - clients
+  /goods:
+    get:
+      description: goods list
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Good'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - goods
+    post:
+      consumes:
+      - application/json
+      description: good create
+      parameters:
+      - description: Create good req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.GoodCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Good'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - goods
+  /goods/{id}:
+    get:
+      description: goods get
+      parameters:
+      - description: id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Good'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - goods
+    post:
+      consumes:
+      - application/json
+      description: good update
+      parameters:
+      - description: Update good req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.GoodUpdateReq'
+      - description: id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Good'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - goods
+  /groups:
+    get:
+      description: group list
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Group'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - groups
+    post:
+      consumes:
+      - application/json
+      description: group create
+      parameters:
+      - description: Create group req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.GroupCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Group'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - groups
+  /orders:
+    get:
+      description: order list
+      parameters:
+      - description: page number
+        in: path
+        name: page
+        required: true
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        required: true
+        type: integer
+      - description: 'filter by order status: completed,additionalOrder,delivered,deliveredForDelivery,canceled,ended'
+        in: path
+        name: order_status
+        type: string
+      - description: client id
+        in: path
+        name: client_id
+        type: string
+      - description: user_id
+        in: path
+        name: user_id
+        type: string
+      - description: user id who create order
+        in: path
+        name: user_id
+        type: string
+      - description: morning,noon,evening
+        in: path
+        name: times_of_day
+        type: string
+      - description: 'start date format: 2006-01-02'
+        in: path
+        name: start_date
+        type: string
+      - description: 'end date format: 2006-01-02'
+        in: path
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/adapter.Order'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - orders
+    post:
+      consumes:
+      - application/json
+      description: order create
+      parameters:
+      - description: Create order req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.OrderCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adapter.Order'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - orders
+  /orders-print:
+    post:
+      consumes:
+      - application/json
+      description: order is print
+      parameters:
+      - description: print orders
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.OrderIsPrintedReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/adapter.Order'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - orders
+  /orders/{id}:
+    get:
+      description: order get
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adapter.Order'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - orders
+    post:
+      consumes:
+      - application/json
+      description: order create
+      parameters:
+      - description: Update order req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.OrderUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adapter.Order'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - orders
+  /payment-types:
+    get:
+      description: payment-types list
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.PaymentType'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - payment-types
+    post:
+      consumes:
+      - application/json
+      description: payment-types create
+      parameters:
+      - description: Create payment-type req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.PaymentTypeCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PaymentType'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - payment-types
+  /payment-types/{id}:
+    post:
+      consumes:
+      - application/json
+      description: payment-type update
+      parameters:
+      - description: id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update payment-type req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.PaymentTypeUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PaymentType'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - payment-types
+  /payments:
+    get:
+      description: payments list
+      parameters:
+      - description: page number
+        in: path
+        name: page
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        type: integer
+      - description: payment type_id
+        in: path
+        name: payment_type_id
+        type: integer
+      - description: 'start date format: 2006-01-02'
+        in: path
+        name: start_date
+        type: integer
+      - description: 'end date format: 2006-01-02'
+        in: path
+        name: end_date
+        type: integer
+      - description: 'manger id '
+        in: path
+        name: manager_id
+        type: integer
+      - description: 'client id '
+        in: path
+        name: client_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/app.Payment'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - payments
+  /purchases:
+    get:
+      description: purchase list
+      parameters:
+      - description: 'operation type allows: coming,revaluation,inventory,defect'
+        in: path
+        name: operation_type
+        type: string
+      - description: 'date format: 2006-01-02'
+        in: path
+        name: start_date
+        type: string
+      - description: 'date format: 2006-01-02'
+        in: path
+        name: end_date
+        type: string
+      - description: page number
+        in: path
+        name: page
+        required: true
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.PurchaseListResponse'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - purchases
+    post:
+      consumes:
+      - application/json
+      description: purchase create
+      parameters:
+      - description: Create purchase
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.PurchaseCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Purchase'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - purchases
+  /purchases/{id}:
+    get:
+      description: purchase get
+      parameters:
+      - description: id for purchase
+        in: path
+        name: id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.PurchaseGetResponse'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - purchases
+  /users:
+    get:
+      description: user list
+      parameters:
+      - description: page number
+        in: path
+        name: page
+        required: true
+        type: integer
+      - description: page items limit
+        in: path
+        name: page_limit
+        required: true
+        type: integer
+      - description: user group_id
+        in: path
+        name: group_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.User'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: user create
+      parameters:
+      - description: Create user req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.UserCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - users
+  /users/{id}:
+    post:
+      consumes:
+      - application/json
+      description: user update
+      parameters:
+      - description: id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update user req
+        in: body
+        name: message
+        required: true
+        schema:
+          $ref: '#/definitions/app.UserUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - users
+  /zones:
+    get:
+      description: zones get
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/app.ZonesGetResponse'
+      security:
+      - ApiKeyAuth: []
+      tags:
+      - zones
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: x-token
+    type: apiKey
+swagger: "2.0"

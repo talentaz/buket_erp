@@ -1,0 +1,37 @@
+version: "3.7"
+
+services:
+  app:
+    # Configuration for building the docker image for the service
+    build:
+      context: . # Use an image built from the specified dockerfile in the current directory.
+      dockerfile: Dockerfile
+    environment:
+      - PG_DSN=postgres://db:db@db-fo:5432/db?sslmode=disable
+    ports:
+      - "89:89" # Forward the exposed port 8080 on the container to port 8080 on the host machine
+    restart: unless-stopped
+    depends_on:
+      - db-fo # This service depends on redis. Start that first.
+    networks:
+      - backend
+
+  db-fo:
+    image: "postgres"
+    environment:
+      - POSTGRES_USER=db
+      - POSTGRES_PASSWORD=db
+      - POSTGRES_DB=db
+    ports:
+      - "5449:5432"
+    volumes:
+      - pstg:/var/lib/postgresql/data
+    networks:
+      - backend
+
+volumes:
+  pstg:
+    driver: "local"
+
+networks:
+  backend:
